@@ -1,69 +1,29 @@
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 import React from 'react'
-import card from './card'
 import books from '../books.json'
+import Card from './Card'
 
-const recentBooks = books.slice(0, 5)
-
-// const BookDes = ( {book} ) => {
-//   const [showFullDescription, setFullDescription] = useState(false)
-
-//   let description = book.description
-
-//   if (!showFullDescription) {
-//     description = description.substring(0, 10) + '...'
-//   }
-
-// }
+const top4books = books.slice(1, 5)
 
 const Homecard = () => {
+
+  
+
   return (
-    <section className='bg-white py-8'>
-      <div className='container lg:container m-auto'>
-        <div className='grid grid-cols-5 gap-6'>
-          {/* { recentBooks.map((book) => (
-            <Link to='/book' className='bg-slate-200 shadow-xl p-4'>
-              <img src="src/assets/images/romeo.png" alt="" className=''/>
-              <h2 className='text-2xl text-slate-600 font-semibold pt-2'>{ book.title }</h2>
-              <p className='text-slate-600 mt-2 mb-4'>{ book.desc }</p>
-              <button className='text-slate-600 mb-5 hover:text-slate-700'></button>
-              <a href="" className='bg-indigo-500 text-white rounded-lg px-4 py-2'>Add to Cart</a>
-          </Link>
-          ))}; */}
-          <Link to='/book' className='bg-slate-200 shadow-xl p-4'>
-            <img src="src/assets/images/romeo.png" alt="" className=''/>
-            <h2 className='text-2xl text-slate-600 font-semibold pt-2'>Romeo and Juliet</h2>
-            <p className='text-slate-600 mt-2 mb-4'>Lorem ipsum dolor sit amet.</p>
-            <a href="" className='bg-indigo-500 text-white rounded-lg px-4 py-2'>Add to Cart</a>
-          </Link>
-          <Link to='/book' className='bg-slate-200 shadow-xl p-4'>
-            <img src="src/assets/images/romeo.png" alt="" className=''/>
-            <h2 className='text-2xl text-slate-600 font-semibold pt-2'>Romeo and Juliet</h2>
-            <p className='text-slate-600 mt-2 mb-4'>Lorem ipsum dolor sit amet.</p>
-            <a href="" className='bg-indigo-500 text-white rounded-lg px-4 py-2'>Add to Cart</a>
-          </Link>
-          <Link to='/book' className='bg-slate-200 shadow-xl p-4'>
-            <img src="src/assets/images/romeo.png" alt="" className=''/>
-            <h2 className='text-2xl text-slate-600 font-semibold pt-2'>Romeo and Juliet</h2>
-            <p className='text-slate-600 mt-2 mb-4'>Lorem ipsum dolor sit amet.</p>
-            <a href="" className='bg-indigo-500 text-white rounded-lg px-4 py-2'>Add to Cart</a>
-          </Link>
-          <Link to='/book' className='bg-slate-200 shadow-xl p-4'>
-            <img src="src/assets/images/romeo.png" alt="" className=''/>
-            <h2 className='text-2xl text-slate-600 font-semibold pt-2'>Romeo and Juliet</h2>
-            <p className='text-slate-600 mt-2 mb-4'>Lorem ipsum dolor sit amet.</p>
-            <a href="" className='bg-indigo-500 text-white rounded-lg px-4 py-2'>Add to Cart</a>
-          </Link>
-          <Link to='/book' className='bg-slate-200 shadow-xl p-4'>
-            <img src="src/assets/images/romeo.png" alt="" className=''/>
-            <h2 className='text-2xl text-slate-600 font-semibold pt-2'>Romeo and Juliet</h2>
-            <p className='text-slate-600 mt-2 mb-4'>Lorem ipsum dolor sit amet.</p>
-            <a href="" className='bg-indigo-500 text-white rounded-lg px-4 py-2'>Add to Cart</a>
-          </Link>
-        </div>
+    <section className='container max-w-5xl mx-auto my-8'>
+      <div className='text-center p-4'>
+        <h1 className='text-slate-900 text-5xl font-medium py-4 mb-8'>TOP SELLING</h1>
       </div>
-    </section>
+      <div className='grid grid-cols-4 gap-12 mx-4'>
+        {top4books.map((book) => (
+          <Card key={book.id} book={book} />
+        ))}
+    </div>
+    <div className='flex justify-center my-4 py-8'>
+      <Link to="/all-books" className='text-slate-900 hover:bg-slate-900 hover:text-white rounded-full border px-12 py-3'>View all</Link>
+    </div>
+  </section>
   )
 }
 
